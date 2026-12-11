@@ -1,0 +1,41 @@
+import { useState } from "react";
+import { movies } from "./movies";
+
+export default function MoviePicker() {
+  const [index, setIndex] = useState(0);
+
+  function handleMovies() {
+    setIndex((index + 1) % movies.length);
+  }
+  function handlePreview() {
+    if (index === 0) {
+      setIndex(movies.length - 1);
+    } else {
+      setIndex(index - 1);
+    }
+  }
+  function randomPicker() {
+    const ran = Math.floor(Math.random() * movies.length);
+    setIndex(ran);
+  }
+  const movie = movies[index];
+
+  return (
+    <>
+      <h3>
+        ({index + 1} of {movies.length})
+      </h3>
+      <h2>
+        <i>{movie.title}</i>
+      </h2>
+      <h3>{movie.genre}</h3>
+      <h3>{movie.plot}</h3>
+      <h4>{movie.rating}</h4>
+      <div>
+        <button onClick={handleMovies}> Next Movie</button>
+        <button onClick={handlePreview}>Preview</button>
+        <button onClick={randomPicker}>Surprise Me</button>
+      </div>
+    </>
+  );
+}
