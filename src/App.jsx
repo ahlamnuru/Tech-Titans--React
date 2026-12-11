@@ -88,8 +88,8 @@
 //   )
 // }
 
-import Gallery from "./Gallery";
+import MoviePicker from "./MoviePicker";
 
 export default function App() {
-  return <Gallery />;
+  return <MoviePicker />;
 }
