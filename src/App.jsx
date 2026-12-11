@@ -6,7 +6,7 @@ export default function ToDoList() {
     <>
       <p>{name} TO DO List</p>
       <img
-        src="https://react.dev/images/docs/scientists/yXOvdOSs.jpg"
+        src="/src/assets/Soccer Ball Sticker.jpeg"
         alt="Hedy Lamarr"
         class="photo"
       />
