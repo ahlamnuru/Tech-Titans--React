@@ -1,32 +1,32 @@
 /// We can use fragments to group multiple elements together without adding an extra node to the DOM.
 
-export default function ToDoList() {
-  const name = "Some Body";
-  const style = {
-    theme: {
-      backgroundColor: "white",
-      color: "black",
-    },
-  };
-  return (
-    <>
-      <div style={style.theme}>
-        <p>{name} TO DO List</p>
-        <img
-          src="/src/assets/Soccer Ball Sticker.jpeg"
-          alt="Hedy Lamarr"
-          class="photo"
-        />
+// export default function ToDoList() {
+//   const name = "Some Body";
+//   const style = {
+//     theme: {
+//       backgroundColor: "white",
+//       color: "black",
+//     },
+//   };
+//   return (
+//     <>
+//       <div style={style.theme}>
+//         <p>{name} TO DO List</p>
+//         <img
+//           src="/src/assets/Soccer Ball Sticker.jpeg"
+//           alt="Hedy Lamarr"
+//           class="photo"
+//         />
 
-        <ul>
-          <li>Play Soccer</li>
-          <li>Read a book</li>
-          <li>Watch a football match</li>
-        </ul>
-      </div>
-    </>
-  );
-}
+//         <ul>
+//           <li>Play Soccer</li>
+//           <li>Read a book</li>
+//           <li>Watch a football match</li>
+//         </ul>
+//       </div>
+//     </>
+//   );
+// }
 
 // const today = new Date();
 
@@ -37,3 +37,28 @@ export default function ToDoList() {
 // export default function ToDoList() {
 //   return <h1>To Do List for {formatDate(today)}</h1>;
 // }
+import house from "./assets/988399449496017583.jpeg";
+
+const person = {
+  name: "Abebe",
+  theme: {
+    backgroundColor: "teal",
+    color: "purple",
+  },
+};
+
+export default function LifeStyle() {
+  return (
+    <div style={person.theme}>
+      <h1>{person.name}'s Lifestyle</h1>
+      <ul>
+        <li>luxury</li>
+        <li>Expensive</li>
+        <li>Modern</li>
+        <li>Comfortable</li>
+      </ul>
+      <h3>{person.name}'s view </h3>
+      <img src={house} alt="luxuery house" />
+    </div>
+  );
+}
