@@ -3,6 +3,7 @@ import { movies } from "./movies";
 
 export default function MoviePicker() {
   const [index, setIndex] = useState(0);
+  const [showplot, setShowPlot] = useState(false);
 
   function handleMovies() {
     setIndex((index + 1) % movies.length);
@@ -13,6 +14,9 @@ export default function MoviePicker() {
     } else {
       setIndex(index - 1);
     }
+  }
+  function handlePlot() {
+    setShowPlot(!showplot);
   }
   function randomPicker() {
     const ran = Math.floor(Math.random() * movies.length);
@@ -29,7 +33,10 @@ export default function MoviePicker() {
         <i>{movie.title}</i>
       </h2>
       <h3>{movie.genre}</h3>
-      <h3>{movie.plot}</h3>
+      <button onClick={handlePlot}>
+        {showplot ? "Hide Plot" : "Show Plot"}
+      </button>
+      {showplot && <h3>{movie.plot}</h3>}
       <h4>{movie.rating}</h4>
       <div>
         <button onClick={handleMovies}> Next Movie</button>
