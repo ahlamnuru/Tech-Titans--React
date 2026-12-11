@@ -37,28 +37,53 @@
 // export default function ToDoList() {
 //   return <h1>To Do List for {formatDate(today)}</h1>;
 // }
-import house from "./assets/988399449496017583.jpeg";
 
-const person = {
-  name: "Abebe",
+
+// import house from "./assets/988399449496017583.jpeg";
+
+// const person = {
+//   name: "Abebe",
+//   theme: {
+//     backgroundColor: "teal",
+//     color: "purple",
+//   },
+// };
+
+// export default function LifeStyle() {
+//   return (
+//     <div style={person.theme}>
+//       <h1>{person.name}'s Lifestyle</h1>
+//       <ul>
+//         <li>luxury</li>
+//         <li>Expensive</li>
+//         <li>Modern</li>
+//         <li>Comfortable</li>
+//       </ul>
+//       <h3>{person.name}'s view </h3>
+//       <img src={house} alt="luxuery house" />
+//     </div>
+//   );
+// }
+
+const Man = {
+  Name : 'Gregorio Y. Zaras Todos',
   theme: {
-    backgroundColor: "teal",
-    color: "purple",
+    backgroundColor:'black',
+    color: 'teal'
   },
-};
+  url : 'https://react.dev/images/docs/scientists/7vQD0fPs.jpg'
+}
 
-export default function LifeStyle() {
+export default function Todos() {
   return (
-    <div style={person.theme}>
-      <h1>{person.name}'s Lifestyle</h1>
-      <ul>
-        <li>luxury</li>
-        <li>Expensive</li>
-        <li>Modern</li>
-        <li>Comfortable</li>
-      </ul>
-      <h3>{person.name}'s view </h3>
-      <img src={house} alt="luxuery house" />
+    <div style={Man.theme}>
+      <h1> {Man.Name} Todos</h1>
+      <img src={Man.url} alt="pic" />
+       <ul>
+        <li>play</li>
+        <li>Enjoy </li>
+        <li>Live</li>
+       </ul>
     </div>
-  );
+  )
 }
