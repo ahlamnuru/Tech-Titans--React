@@ -65,25 +65,31 @@
 //   );
 // }
 
-const Man = {
-  Name : 'Gregorio Y. Zaras Todos',
-  theme: {
-    backgroundColor:'black',
-    color: 'teal'
-  },
-  url : 'https://react.dev/images/docs/scientists/7vQD0fPs.jpg'
-}
+// const Man = {
+//   Name : 'Gregorio Y. Zaras Todos',
+//   theme: {
+//     backgroundColor:'black',
+//     color: 'teal'
+//   },
+//   url : 'https://react.dev/images/docs/scientists/7vQD0fPs.jpg'
+// }
 
-export default function Todos() {
-  return (
-    <div style={Man.theme}>
-      <h1> {Man.Name} Todos</h1>
-      <img src={Man.url} alt="pic" />
-       <ul>
-        <li>play</li>
-        <li>Enjoy </li>
-        <li>Live</li>
-       </ul>
-    </div>
-  )
+// export default function Todos() {
+//   return (
+//     <div style={Man.theme}>
+//       <h1> {Man.Name} Todos</h1>
+//       <img src={Man.url} alt="pic" />
+//        <ul>
+//         <li>play</li>
+//         <li>Enjoy </li>
+//         <li>Live</li>
+//        </ul>
+//     </div>
+//   )
+// }
+
+import Gallery from "./Gallery";
+
+export default function App() {
+  return <Gallery />;
 }
