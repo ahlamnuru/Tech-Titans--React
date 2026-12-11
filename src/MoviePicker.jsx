@@ -33,15 +33,22 @@ export default function MoviePicker() {
         <i>{movie.title}</i>
       </h2>
       <h3>{movie.genre}</h3>
-      <button onClick={handlePlot}>
+      <button onClick={handlePlot} type="button">
         {showplot ? "Hide Plot" : "Show Plot"}
       </button>
       {showplot && <h3>{movie.plot}</h3>}
       <h4>{movie.rating}</h4>
       <div>
-        <button onClick={handleMovies}> Next Movie</button>
-        <button onClick={handlePreview}>Preview</button>
-        <button onClick={randomPicker}>Surprise Me</button>
+        <button onClick={handleMovies} type="button">
+          {" "}
+          Next Movie
+        </button><br />
+        <button onClick={handlePreview} type="button">
+          Preview
+        </button><br />
+        <button onClick={randomPicker} type="button">
+          Surprise Me
+        </button>
       </div>
     </>
   );
