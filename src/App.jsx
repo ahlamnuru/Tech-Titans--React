@@ -87,11 +87,11 @@
 //   )
 // }
 
-import Gallery from "./Gallery";
+// import Gallery from "./Gallery";
 
-export default function App() {
-  return < Gallery/>;
-}
+// export default function App() {
+//   return < Gallery/>;
+// }
 
 // import * as React from "react";
 
