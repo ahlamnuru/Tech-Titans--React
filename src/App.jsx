@@ -38,7 +38,6 @@
 //   return <h1>To Do List for {formatDate(today)}</h1>;
 // }
 
-
 // import house from "./assets/988399449496017583.jpeg";
 
 // const person = {
@@ -88,8 +87,45 @@
 //   )
 // }
 
-import MoviePicker from "./MoviePicker";
+// import MoviePicker from "./MoviePicker";
 
-export default function App() {
-  return <MoviePicker />;
+// export default function App() {
+//   return <MoviePicker />;
+// }
+
+// import * as React from "react";
+
+// const App = () => {
+//   const greeting = "welcome to react";
+
+//   return (
+//     <div>
+//       <welcome text={greeting} />
+//     </div>
+//   );
+// };
+
+// const welcome = ({ text }) => {
+//   return <h1 style={{ color: "red" }}>{text.greeting}</h1>;
+// };
+// export default App;
+
+function Item({ name, isPacked }) {
+  if (isPacked) {
+    return null;
+  }
+  return <li className="item">{name}</li>;
+}
+
+export default function PackingList() {
+  return (
+    <section>
+      <h1>Sally Ride's Packing List</h1>
+      <ul>
+        <Item isPacked={true} name="Space suit" />
+        <Item isPacked={true} name="Helmet with a golden leaf" />
+        <Item isPacked={false} name="Photo of Tam" />
+      </ul>
+    </section>
+  );
 }
