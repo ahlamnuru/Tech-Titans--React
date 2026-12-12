@@ -87,11 +87,11 @@
 //   )
 // }
 
-// import MoviePicker from "./MoviePicker";
+import Gallery from "./Gallery";
 
-// export default function App() {
-//   return <MoviePicker />;
-// }
+export default function App() {
+  return < Gallery/>;
+}
 
 // import * as React from "react";
 
@@ -130,18 +130,79 @@
 //   );
 // }
 
-function Avatar() {
-  return (
-    <img
-      className="avatar"
-      src="https://react.dev/images/docs/scientists/1bX5QH6.jpg"
-      alt="Lin Lanying"
-      width={100}
-      height={100}
-    />
-  );
-}
+// function Avatar() {
+//   return (
+//     <img
+//       className="avatar"
+//       src="https://react.dev/images/docs/scientists/1bX5QH6.jpg"
+//       alt="Lin Lanying"
+//       width={100}
+//       height={100}
+//     />
+//   );
+// }
 
-export default function Profile() {
-  return <Avatar />;
-}
+// export default function Profile() {
+//   return <Avatar />;
+// }
+
+// function Item({ name, isPacked}) {
+//   if(isPacked){
+//     return <li className="item">{name}  🙂</li>
+//   }
+//   return <li className="item">{name}</li>
+// }
+
+// export default function PackingList() {
+//   return (
+//     <section>
+//       <h1>Sally Ride's Packing List</h1>
+//       <ul>
+//         <Item
+//         isPacked={true}
+//         name="Space suit"
+//         />
+//         <Item
+//         isPacked={true}
+//         name="Photo of Tam"
+//         />
+//         <Item
+//         isPacked={false}
+//         name="Helmet with a golden leaf"
+//         />
+//       </ul>
+//     </section>
+//   )
+// }
+
+// function profile() {
+//   return (
+//     <Avatar
+//       person={{
+//         name: "Abbe Kebede",
+//         imageId: "1bX5QH6",
+//       }}
+//       size={100}
+//     />
+//   );
+// }
+
+// function Avatar(props) {
+//   return(
+//     <img
+//     src={props.person.imageId}
+//     alt={props.person.name}
+//     width={props.size}
+//     height={props.size}
+//     />
+//   )
+// }
+
+
+
+// function Student({ name }) {
+//   return <h1> {name}</h1>;
+// }
+// function App() {
+//   return <Student name="sara" />;
+// }
