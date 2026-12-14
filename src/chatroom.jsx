@@ -4,14 +4,14 @@ import { createConnection } from "./chat";
 function ChatRoom({ roomId }) {
   useEffect(() => {
     const connection = createConnection("https://localhost:3000", roomId);
-    connection.connect();
+    connection.Connect();
     return () => connection.disconnect();
   }, [roomId]);
 
   return <h1>welcome to room {roomId}</h1>;
 }
 
-export default function App() {
+export default function ChatRoomApp() {
   const [roomId, setRoomId] = useState("general");
   const [show, setShow] = useState(false);
   return (
@@ -22,11 +22,11 @@ export default function App() {
       value={roomId}
       onChange={e => setRoomId(e.target.value)}>
         <option value="general">general</option>
-        <option value="tarvel">travel</option>
+        <option value="travel">travel</option>
         <option value="music">music</option> 
       </select>
     </label>
-     <button onclick= {() => setShow(!show)}>
+     <button onClick= {() => setShow(!show)}>
       {show ? 'close' : 'open'} 
     </button>
     {show && <hr />}
