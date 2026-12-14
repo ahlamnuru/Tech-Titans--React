@@ -207,8 +207,13 @@
 //   return <Student name="sara" />;
 // }
 
-import ChatRoomApp from "./chatroom";
+// import ChatRoomApp from "./chatroom";
+
+// export default function App() {
+//   return <ChatRoomApp />;
+// }
+import ClassComponent from './Class-Component';
 
 export default function App() {
-  return <ChatRoomApp />;
+  return <ClassComponent />
 }
