@@ -206,3 +206,9 @@
 // function App() {
 //   return <Student name="sara" />;
 // }
+
+import ChatRoomApp from "./chatroom";
+
+export default function App() {
+  return <ChatRoomApp />;
+}
