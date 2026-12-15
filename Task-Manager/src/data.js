@@ -1,6 +1,4 @@
-import type { Task } from "./types";
-
-export const intialTasks: Task[] = [
+export const initialTasks = [
   {
     id: 1,
     title: "learn React ",
