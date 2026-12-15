@@ -1,5 +1,5 @@
 export type Task = {
-  id: 1;
-  title: "learn React ";
-  completed: false;
+  id: number;
+  title: string;
+  completed: boolean;
 }
