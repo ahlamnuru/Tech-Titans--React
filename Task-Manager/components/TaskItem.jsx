@@ -10,3 +10,4 @@ function TaskItem({ task, onToggle, onDelete }) {
     </li>
   );
 }
+export default TaskItem;
