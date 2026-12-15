@@ -212,8 +212,8 @@
 // export default function App() {
 //   return <ChatRoomApp />;
 // }
-// import ClassComponent from './Class-Component';
+import ClassComponent from '../src/Practices/App';
 
-// export default function App() {
-//   return <ClassComponent />
-// }
+export default function App() {
+  return <ClassComponent />
+}
