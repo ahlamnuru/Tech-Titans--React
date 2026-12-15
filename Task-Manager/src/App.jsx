@@ -13,19 +13,35 @@ function App() {
       title: trimmedTask,
       completed: false,
     };
-    setTasks(previousTasks => [
-      ...previousTasks,
-      newTaskObject
-    ])
+    setTasks((previousTasks) => [...previousTasks, newTaskObject]);
     setNewTask("");
   }
 
+  function handleToggleTask(id) {
+    setTasks(previousTasks => 
+      previousTasks.map(task =>{
+        return (
+        task.id === id 
+        ? {...task, completed: !task.completed} : task
+        )
+      }
+    ))
+  }
+
+  function handleDeleteTask(id) {
+    setTasks(previousTasks => previousTasks.filter(task => task.id !== id));
+  }
   const [tasks, setTasks] = useState(initialTasks);
   const [newTask, setNewTask] = useState("");
   const taskList = tasks.map((task) => (
     <li key={task.id}>
       <h2>{task.title}</h2>
       <p>{task.completed ? "completed" : "pending"}</p>
+      <button onClick={() => handleToggleTask(task.id)}>
+        {task.completed ? "Mark as Pending" : "Mark as Completed"}
+      </button>
+      <button onClick={() => handleDeleteTask(task.id)}>Delete</button> 
+      <input type="checkbox" checked={task.completed} onChange={() => handleToggleTask(task.id)} />
     </li>
   ));
   return (
