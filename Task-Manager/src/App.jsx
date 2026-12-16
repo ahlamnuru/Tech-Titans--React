@@ -56,6 +56,13 @@ function App() {
       ),
     );
   }
+  function handleEditTask(id, newTitle) {
+    setTasks((previousTasks) =>
+      previousTasks.map((task) =>
+        task.id === id ? { ...task, title: newTitle } : task,
+      ),
+    );
+  }
 
   return (
     <div>
@@ -86,6 +93,7 @@ function App() {
           tasks={visibleTasks}
           onToggle={handleUpdateTaskStatus}
           onDelete={handleDeleteTask}
+          onEdit={handleEditTask}
         />
         {visibleTasks.length === 0 && <p>No task Found.</p>}
       </section>
