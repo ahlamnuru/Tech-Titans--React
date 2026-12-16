@@ -36,11 +36,30 @@ function UserProfile({name, bio="No bio available"}) {
   )
 }
 function App () {
+  const students = [{id: 1, name: "Whitney", score: 90}, {id: 2, name: "lumina", score: 75}, {id: 3, name: "Linda", score: 30}, {id: 4, name: "Luna",score: 45}]
+  const tasks = [
+  { id: 1, title: "Learn React", completed: true },
+  { id: 2, title: "Practice Props", completed: false },
+  { id: 3, title: "Learn useEffect", completed: true },
+  { id: 4, title: "Practice Events", completed: false }
+];
   return (
-    <div>
-      <UserProfile name ="Whitney" />
-      <UserProfile name ="Whitney" bio="sth by Whitney" />
-    </div>
+    // <div>
+    //   <UserProfile name ="Whitney" />
+    //   <UserProfile name ="Whitney" bio="sth by Whitney" />
+    // </div>
+    <ul>
+      {students.map((student) => (
+        <li key={student.id}>{student.name}</li>
+      ))}
+      {students.filter((student) => student.score >= 50).map((student) => (
+        <li key={student.id}>{student.name} (Score: {student.score})</li>
+      ))}
+      {tasks.filter((task )=> task.completed === false ).length > 0 ? tasks.map((task)=> (
+        <li key={task.id}>{task.title}</li> 
+
+      )) : <p>All tasks are completed</p>}
+    </ul>
   )
 }
 export default App;
