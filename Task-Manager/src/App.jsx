@@ -6,7 +6,7 @@ function App() {
   const [tasks, setTasks] = useState(initialTasks);
   const [newTask, setNewTask] = useState("");
   const [search, setSearch] = useState("");
-
+  const [filter, setFilter] = useState("all");
 
   const inputRef = useRef(null);
   const nextId = useRef(Math.max(...initialTasks.map((task) => task.id)) + 1);
@@ -14,12 +14,16 @@ function App() {
   useEffect(() => {
     inputRef.current.focus();
   }, []);
- const filteredTasks = tasks.filter((task) =>
-    task.title.toLowerCase().includes(search.toLowerCase())
+  const filteredTasks = tasks.filter((task) =>
+    task.title.toLowerCase().includes(search.toLowerCase()),
   );
-  const pendingTasks = filteredTasks.filter((task) =>  !task.completed);
-
-  const completedTasks = filteredTasks.filter((task) => task.completed);
+  const visibleTasks = filteredTasks.filter((task) => {
+    return filter === "all"
+      ? true
+      : filter === "completed"
+        ? task.completed
+        : !task.completed;
+  });
   function handleAddTask(event) {
     event.preventDefault();
 
@@ -68,19 +72,22 @@ function App() {
         <button type="submit">Add Task</button>
       </form>
       <input
-      value={search}
-      onChange={(event) => setSearch(event.target.value)}
-      placeholder="Search tasks ........."
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+        placeholder="Search tasks ........."
       />
+      <div>
+        <button onClick={() => setFilter("all")}>All</button>
+        <button onClick={() => setFilter("completed")}>Completed</button>
+        <button onClick={() => setFilter("pending")}>Pending</button>
+      </div>
       <section>
-        <h2>Pending Tasks</h2>
-        <TaskList tasks={pendingTasks} onToggle={handleUpdateTaskStatus} onDelete={handleDeleteTask} />
-        {pendingTasks.length === 0 && <p>No pending tasks</p>}
-      </section>
-      <section>
-        <h2>Completed Tasks</h2>
-        <TaskList tasks={completedTasks} onToggle={handleUpdateTaskStatus} onDelete={handleDeleteTask} />
-        {completedTasks.length === 0 && <p>No completed tasks</p>}
+        <TaskList
+          tasks={visibleTasks}
+          onToggle={handleUpdateTaskStatus}
+          onDelete={handleDeleteTask}
+        />
+        {visibleTasks.length === 0 && <p>No task Found.</p>}
       </section>
     </div>
   );
