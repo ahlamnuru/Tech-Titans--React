@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { initialTasks } from "./data";
 import TaskList from "../components/TaskList";
@@ -6,16 +5,21 @@ import TaskList from "../components/TaskList";
 function App() {
   const [tasks, setTasks] = useState(initialTasks);
   const [newTask, setNewTask] = useState("");
+  const [search, setSearch] = useState("");
+
 
   const inputRef = useRef(null);
-  const nextId = useRef(
-    Math.max(...initialTasks.map((task) => task.id)) + 1
-  );
+  const nextId = useRef(Math.max(...initialTasks.map((task) => task.id)) + 1);
 
   useEffect(() => {
     inputRef.current.focus();
   }, []);
+ const filteredTasks = tasks.filter((task) =>
+    task.title.toLowerCase().includes(search.toLowerCase())
+  );
+  const pendingTasks = filteredTasks.filter((task) =>  !task.completed);
 
+  const completedTasks = filteredTasks.filter((task) => task.completed);
   function handleAddTask(event) {
     event.preventDefault();
 
@@ -31,28 +35,21 @@ function App() {
       completed: false,
     };
 
-    setTasks((previousTasks) => [
-      ...previousTasks,
-      newTaskObject,
-    ]);
+    setTasks((previousTasks) => [...previousTasks, newTaskObject]);
 
     setNewTask("");
     inputRef.current.focus();
   }
 
   function handleDeleteTask(id) {
-    setTasks((previousTasks) =>
-      previousTasks.filter((task) => task.id !== id)
-    );
+    setTasks((previousTasks) => previousTasks.filter((task) => task.id !== id));
   }
 
-  function handleToggleTask(id) {
+  function handleUpdateTaskStatus(id, isCompleted) {
     setTasks((previousTasks) =>
       previousTasks.map((task) =>
-        task.id === id
-          ? { ...task, completed: !task.completed }
-          : task
-      )
+        task.id === id ? { ...task, completed: isCompleted } : task,
+      ),
     );
   }
 
@@ -70,12 +67,21 @@ function App() {
 
         <button type="submit">Add Task</button>
       </form>
-
-      <TaskList
-        tasks={tasks}
-        onToggle={handleToggleTask}
-        onDelete={handleDeleteTask}
+      <input
+      value={search}
+      onChange={(event) => setSearch(event.target.value)}
+      placeholder="Search tasks ........."
       />
+      <section>
+        <h2>Pending Tasks</h2>
+        <TaskList tasks={pendingTasks} onToggle={handleUpdateTaskStatus} onDelete={handleDeleteTask} />
+        {pendingTasks.length === 0 && <p>No pending tasks</p>}
+      </section>
+      <section>
+        <h2>Completed Tasks</h2>
+        <TaskList tasks={completedTasks} onToggle={handleUpdateTaskStatus} onDelete={handleDeleteTask} />
+        {completedTasks.length === 0 && <p>No completed tasks</p>}
+      </section>
     </div>
   );
 }
