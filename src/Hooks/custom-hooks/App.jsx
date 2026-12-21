@@ -19,6 +19,6 @@ export default function StatusBar() {
     };
   }, []);
 
-  return console.log`{isOnline ? 'Online' : 'Disconnected'}`
+  return <h1>{isOnline ? 'Online' : 'Disconnected'}</h1>
   
 }
