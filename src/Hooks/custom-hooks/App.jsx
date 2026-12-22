@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useState } from "react";
 
-export default function StatusBar() {
+export default function SaveButton() {
   const [isOnline, setIsOnline] = useState(true);
   useEffect(() => {
     function handleOnline() {
@@ -19,6 +19,14 @@ export default function StatusBar() {
     };
   }, []);
 
-  return <h1>{isOnline ? 'Online' : 'Disconnected'}</h1>
-  
+  function handleSaveCLick() {
+    console.log('Progress saved');
+    
+  }
+  return (
+    <button disabled={!isOnline} onClick={handleSaveCLick}>
+      {isOnline ? 'save Progress' : 'Reconnecting'}
+    </button>
+  )
 }
+
