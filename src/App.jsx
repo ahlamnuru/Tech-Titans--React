@@ -230,18 +230,3 @@ export default function App() {
   );
 }
 
-const tasks = [
-  { id: 1, title: "Learn JSX", minutes: 20 },
-  { id: 2, title: "Learn props", minutes: 15 },
-  { id: 3, title: "Learn state", minutes: 30 },
-];
-
-export default function App() {
-  return (
-    <ul>
-      {tasks.map((task) => (
-        <TaskItem key={task.id} title={task.title} minutes={task.minutes} />
-      ))}
-    </ul>
-  );
-}
