@@ -229,3 +229,10 @@ export default function App() {
     </ul>
   );
 }
+
+const tasks = [
+  { id: 1, title: "Learn JSX", minutes: 20 },
+  { id: 2, title: "Learn props", minutes: 15 },
+  { id: 3, title: "Learn state", minutes: 30 },
+];
+
