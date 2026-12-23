@@ -198,8 +198,6 @@
 //   )
 // }
 
-
-
 // function Student({ name }) {
 //   return <h1> {name}</h1>;
 // }
@@ -212,8 +210,22 @@
 // export default function App() {
 //   return <ChatRoomApp />;
 // }
-import ClassComponent from '../src/Practices/App';
+
+// import ClassComponent from '../src/Practices/App';
+
+// export default function App() {
+//   return <ClassComponent />
+// }
+
+function TaskItem({ title, minutes }) {
+  return <li>{title}({minutes} min)</li>;
+}
 
 export default function App() {
-  return <ClassComponent />
+  return (
+    <ul>
+      <TaskItem title="Learn JSX" minutes={20} />
+      <TaskItem title="living life" />
+    </ul>
+  );
 }
