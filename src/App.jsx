@@ -229,3 +229,15 @@
 //     </ul>
 //   );
 // }
+function TaskItem({ title, minutes }) {
+  return <li>{title} ({minutes} min)</li>;
+}
+
+export default function App() {
+  return (
+    <ul>
+      <TaskItem title="Learn JSX" minutes={20} />
+      <TaskItem title="Learn props" minutes={15} />
+    </ul>
+  );
+}
