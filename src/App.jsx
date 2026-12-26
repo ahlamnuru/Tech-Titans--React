@@ -241,6 +241,14 @@ const tasks = [
   { id: 3, title: "Learn state", minutes: 30 },
 ];
 
+function TaskItem({ title, minutes, done, onToggle }) {
+  return (
+    <li style={{ textDecoration: done ? "line-through" : "none" }}>
+      <input type="checkbox" checked={done} onChange={onToggle} />
+      {title} ({minutes} min)
+    </li>
+  );
+}
 export default function App() {
   return (
     <>
