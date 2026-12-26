@@ -249,6 +249,8 @@ export default function App() {
     <TaskItem key={task.id} title={task.title} minutes={task.minutes} />
   ))}
 </ul>
+{tasks.length === 0 && <p>No tasks yet </p>}
+<button onClick={() => setTasks(initialTasks)}>Reset</button>
 </>
   );
 }
