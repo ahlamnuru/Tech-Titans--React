@@ -247,7 +247,9 @@ function TaskItem({ title, minutes, done, onToggle }) {
       <input type="checkbox" checked={done} onChange={onToggle} />
       {title} ({minutes} min)
     </li>
+    
   );
+  <button onClick={onDelete}>❌</button>
 }
 function toggleTask(id) {
   <TaskItem
