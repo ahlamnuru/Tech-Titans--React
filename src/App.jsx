@@ -241,6 +241,9 @@ const tasks = [
   { id: 3, title: "Learn state", minutes: 30 },
 ];
 
+function deleteTask(id) {
+  setTasks(tasks.filter((t) => t.id !== id));
+}
 function TaskItem({ title, minutes, done, onToggle }) {
   return (
     <li style={{ textDecoration: done ? "line-through" : "none" }}>
