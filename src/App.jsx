@@ -243,10 +243,12 @@ const tasks = [
 
 export default function App() {
   return (
+    <>
     <ul>
   {tasks.map((task) => (
     <TaskItem key={task.id} title={task.title} minutes={task.minutes} />
   ))}
 </ul>
+</>
   );
 }
