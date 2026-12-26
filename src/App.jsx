@@ -229,6 +229,8 @@
 //     </ul>
 //   );
 // }
+const [tasks, setTasks] = useState(initialTasks);
+
 function TaskItem({ title, minutes }) {
   return <li>{title} ({minutes} min)</li>;
 }
