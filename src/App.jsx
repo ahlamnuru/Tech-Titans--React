@@ -244,7 +244,11 @@ function addTask() {
 }
 
 function TaskItem({ title, minutes }) {
-  return <li>{title} ({minutes} min)</li>;
+  return (
+    <li>
+      {title} ({minutes} min)
+    </li>
+  );
 }
 
 const tasks = [
@@ -262,29 +266,40 @@ function TaskItem({ title, minutes, done, onToggle }) {
       <input type="checkbox" checked={done} onChange={onToggle} />
       {title} ({minutes} min)
     </li>
-    
   );
-  <button onClick={onDelete}>❌</button>
+  <button onClick={onDelete}>❌</button>;
 }
 function toggleTask(id) {
   <TaskItem
-  key={task.id}
-  title={task.title}
-  minutes={task.minutes}
-  done={task.done}
-  onToggle={() => toggleTask(task.id)}
-/>
+    key={task.id}
+    title={task.title}
+    minutes={task.minutes}
+    done={task.done}
+    onToggle={() => toggleTask(task.id)}
+  />;
 }
 export default function App() {
   return (
     <>
-    <ul>
-  {tasks.map((task) => (
-    <TaskItem key={task.id} title={task.title} minutes={task.minutes} />
-  ))}
-</ul>
-{tasks.length === 0 && <p>No tasks yet </p>}
-<button onClick={() => setTasks(initialTasks)}>Reset</button>
-</>
+      <input
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        placeholder="Task"
+      />
+      <input
+        value={minutes}
+        onChange={(e) => setMinutes(e.target.value)}
+        placeholder="Minutes"
+        type="number"
+      />
+      <button onClick={addTask}>Add</button>
+      <ul>
+        {tasks.map((task) => (
+          <TaskItem key={task.id} title={task.title} minutes={task.minutes} />
+        ))}
+      </ul>
+      {tasks.length === 0 && <p>No tasks yet </p>}
+      <button onClick={() => setTasks(initialTasks)}>Reset</button>
+    </>
   );
 }
