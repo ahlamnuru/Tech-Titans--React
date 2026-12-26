@@ -242,8 +242,9 @@ const tasks = [
 export default function App() {
   return (
     <ul>
-      <TaskItem title="Learn JSX" minutes={20} />
-      <TaskItem title="Learn props" minutes={15} />
-    </ul>
+  {tasks.map((task) => (
+    <TaskItem key={task.id} title={task.title} minutes={task.minutes} />
+  ))}
+</ul>
   );
 }
