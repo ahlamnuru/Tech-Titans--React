@@ -230,6 +230,18 @@
 //   );
 // }
 const [tasks, setTasks] = useState(initialTasks);
+const [title, setTitle] = useState("");
+const [minutes, setMinutes] = useState("");
+
+function addTask() {
+  if (title.trim() === "") return;
+  setTasks([
+    ...tasks,
+    { id: Date.now(), title, minutes: Number(minutes) || 0, done: false },
+  ]);
+  setTitle("");
+  setMinutes("");
+}
 
 function TaskItem({ title, minutes }) {
   return <li>{title} ({minutes} min)</li>;
