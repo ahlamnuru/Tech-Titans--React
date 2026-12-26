@@ -250,7 +250,13 @@ function TaskItem({ title, minutes, done, onToggle }) {
   );
 }
 function toggleTask(id) {
-  setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+  <TaskItem
+  key={task.id}
+  title={task.title}
+  minutes={task.minutes}
+  done={task.done}
+  onToggle={() => toggleTask(task.id)}
+/>
 }
 export default function App() {
   return (
